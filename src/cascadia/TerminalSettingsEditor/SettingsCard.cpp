@@ -470,7 +470,7 @@ namespace winrt::Microsoft::Terminal::Settings::Editor::implementation
         }
 
         Controls::FontIcon defaultIcon;
-        defaultIcon.FontFamily(winrt::Windows::UI::Xaml::Media::FontFamily{ L"Segoe Fluent Icons, Segoe MDL2 Assets" });
+        defaultIcon.FontFamily(winrt::Windows::UI::Xaml::Media::FontFamily{ L"Segoe MDL2 Assets, Segoe Fluent Icons" });
         defaultIcon.FontSize(20.0);
         defaultIcon.Glyph(L"\uE974");
         defaultIcon.IsTextScaleFactorEnabled(false);

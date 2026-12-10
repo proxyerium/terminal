@@ -1844,8 +1844,10 @@ void IslandWindow::UseDarkTheme(const bool v)
     std::ignore = DwmSetWindowAttribute(GetHandle(), DWMWA_USE_IMMERSIVE_DARK_MODE, &attribute, sizeof(attribute));
 }
 
-void IslandWindow::UseMica(const bool newValue, const double /*titlebarOpacity*/)
+void IslandWindow::UseMica(const bool /*newValue*/, const double /*titlebarOpacity*/)
 {
+    // Fluent 1 fork: Mica is a Windows 11 / Fluent 2 material, so never enable
+    // it. Always clear the system backdrop instead.
     // This block of code enables Mica for our window. By all accounts, this
     // version of the code will only work on Windows 11, SV2. There's a slightly
     // different API surface for enabling Mica on Windows 11 22000.0.
@@ -1853,7 +1855,7 @@ void IslandWindow::UseMica(const bool newValue, const double /*titlebarOpacity*/
     // This API was only publicly supported as of Windows 11 SV2, 22621. Before
     // that version, this API will just return an error and do nothing silently.
 
-    const int attribute = newValue ? DWMSBT_MAINWINDOW : DWMSBT_NONE;
+    const int attribute = DWMSBT_NONE;
     std::ignore = DwmSetWindowAttribute(GetHandle(), DWMWA_SYSTEMBACKDROP_TYPE, &attribute, sizeof(attribute));
 }
 
@@ -1879,6 +1881,11 @@ void IslandWindow::UseMica(const bool newValue, const double /*titlebarOpacity*/
     // the window from appearing as a white rectangle for a frame before we load
     // the rest of the settings.
     UseDarkTheme(true);
+
+    // Fluent 1 fork: opt out of Windows 11 rounded window corners.
+    // DWMWCP_DONOTROUND is a no-op (error ignored) on Windows 10.
+    const int cornerPreference = DWMWCP_DONOTROUND;
+    std::ignore = DwmSetWindowAttribute(GetHandle(), DWMWA_WINDOW_CORNER_PREFERENCE, &cornerPreference, sizeof(cornerPreference));
 
     return TRUE;
 }

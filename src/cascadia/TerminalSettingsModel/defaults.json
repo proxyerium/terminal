@@ -25,7 +25,7 @@
 
     // Miscellaneous
     "warning.confirmOnClose": "automatic",
-    "theme": "dark",
+    "theme": "legacyDark",
     "snapToGridOnResize": true,
     "disableAnimations": false,
     "startupActions": "",

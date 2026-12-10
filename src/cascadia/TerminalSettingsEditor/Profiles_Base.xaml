@@ -208,7 +208,7 @@
                             <TextBlock Margin="0,0,0,0"
                                        HorizontalAlignment="Right"
                                        VerticalAlignment="Center"
-                                       FontFamily="Segoe UI, Segoe Fluent Icons, Segoe MDL2 Assets"
+                                       FontFamily="Segoe UI, Segoe MDL2 Assets, Segoe Fluent Icons"
                                        Style="{StaticResource SettingsPageItemDescriptionStyle}"
                                        Text="{x:Bind Profile.LocalizedIcon, Mode=OneWay}"
                                        Visibility="{x:Bind Profile.UsingNoIcon, Mode=OneWay}" />

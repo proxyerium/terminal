@@ -68,7 +68,7 @@ namespace winrt::Microsoft::Terminal::Settings::Editor::implementation
     {
         WUX::Controls::FontIcon icon{};
         icon.Glyph(NavTagIconMap[navTag]);
-        icon.FontFamily(Media::FontFamily{ L"Segoe Fluent Icons, Segoe MDL2 Assets" });
+        icon.FontFamily(Media::FontFamily{ L"Segoe MDL2 Assets, Segoe Fluent Icons" });
         icon.FontSize(16);
         return icon;
     }

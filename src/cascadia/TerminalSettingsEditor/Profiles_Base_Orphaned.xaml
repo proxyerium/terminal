@@ -44,7 +44,7 @@
         <local:SettingsCard x:Name="Name"
                             x:Uid="Profile_Name">
             <local:SettingsCard.Content>
-                <TextBlock FontFamily="Segoe UI, Segoe Fluent Icons, Segoe MDL2 Assets"
+                <TextBlock FontFamily="Segoe UI, Segoe MDL2 Assets, Segoe Fluent Icons"
                            Style="{StaticResource SettingsPageItemDescriptionStyle}"
                            Text="{x:Bind Profile.Name, Mode=OneTime}" />
             </local:SettingsCard.Content>
@@ -53,7 +53,7 @@
         <local:SettingsCard x:Name="Source"
                             x:Uid="Profile_Source_Orphaned">
             <local:SettingsCard.Content>
-                <TextBlock FontFamily="Segoe UI, Segoe Fluent Icons, Segoe MDL2 Assets"
+                <TextBlock FontFamily="Segoe UI, Segoe MDL2 Assets, Segoe Fluent Icons"
                            Style="{StaticResource SettingsPageItemDescriptionStyle}"
                            Text="{x:Bind Profile.Source, Mode=OneTime}" />
             </local:SettingsCard.Content>

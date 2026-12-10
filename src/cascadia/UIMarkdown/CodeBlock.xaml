@@ -192,7 +192,7 @@
                 Background="{ThemeResource BlockBackgroundColor}"
                 BorderBrush="{ThemeResource BlockBorderColor}"
                 BorderThickness="1"
-                CornerRadius="4">
+                CornerRadius="2">
             <ScrollViewer HorizontalAlignment="Stretch"
                           HorizontalScrollBarVisibility="Auto"
                           HorizontalScrollMode="Auto">

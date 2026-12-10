@@ -159,7 +159,7 @@ namespace winrt::Microsoft::Terminal::Settings::Editor::implementation
             else if (const auto colorSchemeVM = navigationArg.try_as<Editor::ColorSchemeViewModel>())
             {
                 WUX::Controls::FontIcon icon{};
-                icon.FontFamily(Media::FontFamily{ L"Segoe Fluent Icons, Segoe MDL2 Assets" });
+                icon.FontFamily(Media::FontFamily{ L"Segoe MDL2 Assets, Segoe Fluent Icons" });
                 icon.FontSize(iconSize);
                 icon.Glyph(NavTagIconMap[colorSchemesTag]);
                 return icon;
@@ -181,7 +181,7 @@ namespace winrt::Microsoft::Terminal::Settings::Editor::implementation
                 if (extPkgVMIconPath == NavTagIconMap[extensionsTag])
                 {
                     WUX::Controls::FontIcon icon{};
-                    icon.FontFamily(Media::FontFamily{ L"Segoe Fluent Icons, Segoe MDL2 Assets" });
+                    icon.FontFamily(Media::FontFamily{ L"Segoe MDL2 Assets, Segoe Fluent Icons" });
                     icon.FontSize(iconSize);
                     icon.Glyph(NavTagIconMap[extensionsTag]);
                     return icon;
@@ -194,7 +194,7 @@ namespace winrt::Microsoft::Terminal::Settings::Editor::implementation
             else if (const auto commandVM = navigationArg.try_as<Editor::CommandViewModel>())
             {
                 WUX::Controls::FontIcon icon{};
-                icon.FontFamily(Media::FontFamily{ L"Segoe Fluent Icons, Segoe MDL2 Assets" });
+                icon.FontFamily(Media::FontFamily{ L"Segoe MDL2 Assets, Segoe Fluent Icons" });
                 icon.FontSize(iconSize);
                 icon.Glyph(NavTagIconMap[actionsTag]);
                 return icon;
@@ -202,7 +202,7 @@ namespace winrt::Microsoft::Terminal::Settings::Editor::implementation
             else if (const auto stringNavArg = navigationArg.try_as<hstring>())
             {
                 WUX::Controls::FontIcon icon{};
-                icon.FontFamily(Media::FontFamily{ L"Segoe Fluent Icons, Segoe MDL2 Assets" });
+                icon.FontFamily(Media::FontFamily{ L"Segoe MDL2 Assets, Segoe Fluent Icons" });
                 icon.FontSize(iconSize);
 
                 if (_SearchIndexEntry->Entry->SubPage == BreadcrumbSubPage::ColorSchemes_Edit)

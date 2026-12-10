@@ -26,13 +26,13 @@
     <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Default">
             <StaticResource x:Key="SettingsCardBackground"
-                            ResourceKey="CardBackgroundFillColorDefaultBrush" />
+                            ResourceKey="SystemControlTransparentBrush" />
             <StaticResource x:Key="SettingsCardBackgroundPointerOver"
-                            ResourceKey="ControlFillColorSecondaryBrush" />
+                            ResourceKey="SystemControlBackgroundBaseLowBrush" />
             <StaticResource x:Key="SettingsCardBackgroundPressed"
-                            ResourceKey="ControlFillColorTertiaryBrush" />
+                            ResourceKey="SystemControlBackgroundBaseMediumLowBrush" />
             <StaticResource x:Key="SettingsCardBackgroundDisabled"
-                            ResourceKey="ControlFillColorDisabledBrush" />
+                            ResourceKey="SystemControlTransparentBrush" />
 
             <StaticResource x:Key="SettingsCardForeground"
                             ResourceKey="TextFillColorPrimaryBrush" />
@@ -44,13 +44,13 @@
                             ResourceKey="TextFillColorDisabledBrush" />
 
             <StaticResource x:Key="SettingsCardBorderBrush"
-                            ResourceKey="CardStrokeColorDefaultBrush" />
+                            ResourceKey="SystemControlForegroundBaseLowBrush" />
             <StaticResource x:Key="SettingsCardBorderBrushPointerOver"
-                            ResourceKey="ControlElevationBorderBrush" />
+                            ResourceKey="SystemControlForegroundBaseMediumLowBrush" />
             <StaticResource x:Key="SettingsCardBorderBrushPressed"
-                            ResourceKey="ControlStrokeColorDefaultBrush" />
+                            ResourceKey="SystemControlForegroundBaseMediumBrush" />
             <StaticResource x:Key="SettingsCardBorderBrushDisabled"
-                            ResourceKey="ControlStrokeColorDefaultBrush" />
+                            ResourceKey="SystemControlForegroundBaseLowBrush" />
 
             <StaticResource x:Key="ExperimentalInfoBadgeBackground"
                             ResourceKey="SystemFillColorCautionBackgroundBrush" />
@@ -62,13 +62,13 @@
 
         <ResourceDictionary x:Key="Light">
             <StaticResource x:Key="SettingsCardBackground"
-                            ResourceKey="CardBackgroundFillColorDefaultBrush" />
+                            ResourceKey="SystemControlTransparentBrush" />
             <StaticResource x:Key="SettingsCardBackgroundPointerOver"
-                            ResourceKey="ControlFillColorSecondaryBrush" />
+                            ResourceKey="SystemControlBackgroundBaseLowBrush" />
             <StaticResource x:Key="SettingsCardBackgroundPressed"
-                            ResourceKey="ControlFillColorTertiaryBrush" />
+                            ResourceKey="SystemControlBackgroundBaseMediumLowBrush" />
             <StaticResource x:Key="SettingsCardBackgroundDisabled"
-                            ResourceKey="ControlFillColorDisabledBrush" />
+                            ResourceKey="SystemControlTransparentBrush" />
 
             <StaticResource x:Key="SettingsCardForeground"
                             ResourceKey="TextFillColorPrimaryBrush" />
@@ -80,13 +80,13 @@
                             ResourceKey="TextFillColorDisabledBrush" />
 
             <StaticResource x:Key="SettingsCardBorderBrush"
-                            ResourceKey="CardStrokeColorDefaultBrush" />
+                            ResourceKey="SystemControlForegroundBaseLowBrush" />
             <StaticResource x:Key="SettingsCardBorderBrushPointerOver"
-                            ResourceKey="ControlElevationBorderBrush" />
+                            ResourceKey="SystemControlForegroundBaseMediumLowBrush" />
             <StaticResource x:Key="SettingsCardBorderBrushPressed"
-                            ResourceKey="ControlStrokeColorDefaultBrush" />
+                            ResourceKey="SystemControlForegroundBaseMediumBrush" />
             <StaticResource x:Key="SettingsCardBorderBrushDisabled"
-                            ResourceKey="ControlStrokeColorDefaultBrush" />
+                            ResourceKey="SystemControlForegroundBaseLowBrush" />
 
             <StaticResource x:Key="ExperimentalInfoBadgeBackground"
                             ResourceKey="SystemFillColorCautionBackgroundBrush" />
@@ -374,7 +374,7 @@
                             <ContentPresenter x:Name="PART_ActionIconPresenter"
                                               AutomationProperties.AccessibilityView="Raw"
                                               Content="{TemplateBinding ActionIcon}"
-                                              FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                              FontFamily="Segoe MDL2 Assets, Segoe Fluent Icons"
                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                               HighContrastAdjustment="None"
                                               ToolTipService.ToolTip="{TemplateBinding ActionIconToolTip}" />

@@ -87,7 +87,7 @@ namespace winrt::Microsoft::Terminal::Settings::Editor::implementation
             newEmptyItem.IsChecked(!selected);
 
             Controls::FontIcon plusIcon;
-            plusIcon.FontFamily(Media::FontFamily{ L"Segoe Fluent Icons, Segoe MDL2 Assets" });
+            plusIcon.FontFamily(Media::FontFamily{ L"Segoe MDL2 Assets, Segoe Fluent Icons" });
             plusIcon.Glyph(L"\xE710");
             newEmptyItem.Icon(plusIcon);
 

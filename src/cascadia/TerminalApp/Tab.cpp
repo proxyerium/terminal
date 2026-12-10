@@ -1549,7 +1549,7 @@ namespace winrt::TerminalApp::implementation
         // Move to new window
         {
             Controls::FontIcon moveTabToNewWindowTabSymbol;
-            moveTabToNewWindowTabSymbol.FontFamily(Media::FontFamily{ L"Segoe Fluent Icons, Segoe MDL2 Assets" });
+            moveTabToNewWindowTabSymbol.FontFamily(Media::FontFamily{ L"Segoe MDL2 Assets, Segoe Fluent Icons" });
             moveTabToNewWindowTabSymbol.Glyph(L"\xE8A7");
 
             _moveToNewWindowMenuItem.Click([weakThis](auto&&, auto&&) {
@@ -1647,7 +1647,7 @@ namespace winrt::TerminalApp::implementation
         // Close
         Controls::MenuFlyoutItem closeTabMenuItem;
         Controls::FontIcon closeSymbol;
-        closeSymbol.FontFamily(Media::FontFamily{ L"Segoe Fluent Icons, Segoe MDL2 Assets" });
+        closeSymbol.FontFamily(Media::FontFamily{ L"Segoe MDL2 Assets, Segoe Fluent Icons" });
         closeSymbol.Glyph(L"\xE711");
 
         closeTabMenuItem.Click([weakThis](auto&&, auto&&) {
@@ -1691,7 +1691,7 @@ namespace winrt::TerminalApp::implementation
         Controls::MenuFlyoutItem chooseColorMenuItem;
         {
             Controls::FontIcon colorPickSymbol;
-            colorPickSymbol.FontFamily(Media::FontFamily{ L"Segoe Fluent Icons, Segoe MDL2 Assets" });
+            colorPickSymbol.FontFamily(Media::FontFamily{ L"Segoe MDL2 Assets, Segoe Fluent Icons" });
             colorPickSymbol.Glyph(L"\xE790");
 
             chooseColorMenuItem.Click({ get_weak(), &Tab::_chooseColorClicked });
@@ -1708,7 +1708,7 @@ namespace winrt::TerminalApp::implementation
         {
             // "Rename tab"
             Controls::FontIcon renameTabSymbol;
-            renameTabSymbol.FontFamily(Media::FontFamily{ L"Segoe Fluent Icons, Segoe MDL2 Assets" });
+            renameTabSymbol.FontFamily(Media::FontFamily{ L"Segoe MDL2 Assets, Segoe Fluent Icons" });
             renameTabSymbol.Glyph(L"\xE8AC"); // Rename
 
             renameTabMenuItem.Click({ get_weak(), &Tab::_renameTabClicked });
@@ -1724,7 +1724,7 @@ namespace winrt::TerminalApp::implementation
         {
             // "Duplicate tab"
             Controls::FontIcon duplicateTabSymbol;
-            duplicateTabSymbol.FontFamily(Media::FontFamily{ L"Segoe Fluent Icons, Segoe MDL2 Assets" });
+            duplicateTabSymbol.FontFamily(Media::FontFamily{ L"Segoe MDL2 Assets, Segoe Fluent Icons" });
             duplicateTabSymbol.Glyph(L"\xF5ED");
 
             _duplicateTabMenuItem.Click({ get_weak(), &Tab::_duplicateTabClicked });
@@ -1740,7 +1740,7 @@ namespace winrt::TerminalApp::implementation
         {
             // "Split tab"
             Controls::FontIcon splitTabSymbol;
-            splitTabSymbol.FontFamily(Media::FontFamily{ L"Segoe Fluent Icons, Segoe MDL2 Assets" });
+            splitTabSymbol.FontFamily(Media::FontFamily{ L"Segoe MDL2 Assets, Segoe Fluent Icons" });
             splitTabSymbol.Glyph(L"\xF246"); // ViewDashboard
 
             _splitTabMenuItem.Click({ get_weak(), &Tab::_splitTabClicked });
@@ -1767,7 +1767,7 @@ namespace winrt::TerminalApp::implementation
         {
             // "Export tab"
             Controls::FontIcon exportTabSymbol;
-            exportTabSymbol.FontFamily(Media::FontFamily{ L"Segoe Fluent Icons, Segoe MDL2 Assets" });
+            exportTabSymbol.FontFamily(Media::FontFamily{ L"Segoe MDL2 Assets, Segoe Fluent Icons" });
             exportTabSymbol.Glyph(L"\xE74E"); // Save
 
             _exportTabMenuItem.Click({ get_weak(), &Tab::_exportTextClicked });
@@ -1783,7 +1783,7 @@ namespace winrt::TerminalApp::implementation
         {
             // "Find"
             Controls::FontIcon findSymbol;
-            findSymbol.FontFamily(Media::FontFamily{ L"Segoe Fluent Icons, Segoe MDL2 Assets" });
+            findSymbol.FontFamily(Media::FontFamily{ L"Segoe MDL2 Assets, Segoe Fluent Icons" });
             findSymbol.Glyph(L"\xF78B"); // SearchMedium
 
             _findMenuItem.Click({ get_weak(), &Tab::_findClicked });
@@ -1799,7 +1799,7 @@ namespace winrt::TerminalApp::implementation
         {
             // "Restart session"
             Controls::FontIcon restartConnectionSymbol;
-            restartConnectionSymbol.FontFamily(Media::FontFamily{ L"Segoe Fluent Icons, Segoe MDL2 Assets" });
+            restartConnectionSymbol.FontFamily(Media::FontFamily{ L"Segoe MDL2 Assets, Segoe Fluent Icons" });
             restartConnectionSymbol.Glyph(L"\xE72C");
 
             _restartConnectionMenuItem.Click([weakThis](auto&&, auto&&) {
