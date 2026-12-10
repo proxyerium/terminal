@@ -20,7 +20,7 @@
             <ResourceDictionary.MergedDictionaries>
                 <!--  Include the MUX Controls resources  -->
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls"
-                                       ControlsResourcesVersion="Version2" />
+                                       ControlsResourcesVersion="Version1" />
                 <ResourceDictionary>
 
                     <!--
@@ -166,6 +166,7 @@
 
                     <ResourceDictionary.ThemeDictionaries>
                         <ResourceDictionary x:Key="Dark">
+                            <FontFamily x:Key="SymbolThemeFontFamily">Segoe MDL2 Assets, Segoe Fluent Icons</FontFamily>
                             <!--  Define resources for Dark mode here  -->
 
                             <!--
@@ -198,6 +199,7 @@
                         </ResourceDictionary>
 
                         <ResourceDictionary x:Key="Light">
+                            <FontFamily x:Key="SymbolThemeFontFamily">Segoe MDL2 Assets, Segoe Fluent Icons</FontFamily>
                             <!--  Define resources for Light mode here  -->
 
                             <!--
@@ -217,6 +219,7 @@
                         </ResourceDictionary>
 
                         <ResourceDictionary x:Key="HighContrast">
+                            <FontFamily x:Key="SymbolThemeFontFamily">Segoe MDL2 Assets, Segoe Fluent Icons</FontFamily>
                             <!--  Define resources for HighContrast mode here  -->
 
                             <!--

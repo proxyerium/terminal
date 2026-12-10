@@ -61,7 +61,7 @@
                         Orientation="Horizontal">
                 <Button Margin="4"
                         Tapped="_loadTapped">
-                    <FontIcon FontFamily="Segoe UI, Segoe Fluent Icons, Segoe MDL2 Assets"
+                    <FontIcon FontFamily="Segoe UI, Segoe MDL2 Assets, Segoe Fluent Icons"
                               FontSize="12"
                               Glyph="&#xe8e5;" />
                     <!--  OpenFile  -->
@@ -69,14 +69,14 @@
                 <Button Margin="4"
                         Tapped="_editTapped">
                     <FontIcon x:Name="EditIcon"
-                              FontFamily="Segoe UI, Segoe Fluent Icons, Segoe MDL2 Assets"
+                              FontFamily="Segoe UI, Segoe MDL2 Assets, Segoe Fluent Icons"
                               FontSize="12"
                               Glyph="&#xe932;" />
                     <!--  Label  -->
                 </Button>
                 <Button Margin="4"
                         Tapped="_closeTapped">
-                    <FontIcon FontFamily="Segoe UI, Segoe Fluent Icons, Segoe MDL2 Assets"
+                    <FontIcon FontFamily="Segoe UI, Segoe MDL2 Assets, Segoe Fluent Icons"
                               FontSize="12"
                               Glyph="&#xe8bb;" />
                     <!--  ChromeClose  -->

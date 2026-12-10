@@ -70,7 +70,7 @@ namespace winrt::Microsoft::Terminal::Settings::Editor::implementation
     {
         WUX::Controls::FontIcon icon{};
         icon.Glyph(NavTagIconMap[navTag]);
-        icon.FontFamily(Media::FontFamily{ L"Segoe Fluent Icons, Segoe MDL2 Assets" });
+        icon.FontFamily(Media::FontFamily{ L"Segoe MDL2 Assets, Segoe Fluent Icons" });
         icon.FontSize(16);
         return icon;
     }
@@ -978,7 +978,7 @@ namespace winrt::Microsoft::Terminal::Settings::Editor::implementation
     {
         MUX::Controls::InfoBadge badge;
         MUX::Controls::FontIconSource icon;
-        icon.FontFamily(winrt::Windows::UI::Xaml::Media::FontFamily{ L"Segoe Fluent Icons, Segoe MDL2 Assets" });
+        icon.FontFamily(winrt::Windows::UI::Xaml::Media::FontFamily{ L"Segoe MDL2 Assets, Segoe Fluent Icons" });
         icon.FontSize(12);
         icon.Glyph(glyph);
         badge.IconSource(icon);

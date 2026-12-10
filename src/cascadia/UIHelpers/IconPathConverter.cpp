@@ -147,7 +147,7 @@ namespace winrt::Microsoft::Terminal::UI::implementation
                     const auto isMDL2Icon = ch >= L'\uE700' && ch <= L'\uF8FF';
                     if (isMDL2Icon)
                     {
-                        icon.FontFamily(winrt::Windows::UI::Xaml::Media::FontFamily{ L"Segoe Fluent Icons, Segoe MDL2 Assets" });
+                        icon.FontFamily(winrt::Windows::UI::Xaml::Media::FontFamily{ L"Segoe MDL2 Assets, Segoe Fluent Icons" });
                     }
                     else
                     {
