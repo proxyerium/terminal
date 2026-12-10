@@ -50,6 +50,32 @@
                     <Thickness x:Key="TabViewItemBorderThickness">1,1,1,0</Thickness>
 
                     <!--
+                        Fluent 1 fork: these keys only exist in WinUI's Version2
+                        ScrollBar/Flyout resources, but TermControl.xaml and
+                        ColorPickupFlyout.xaml reference them via StaticResource.
+                        With ControlsResourcesVersion="Version1" the lookup fails
+                        and the app crashes creating the terminal control, so
+                        define them here with their Version2 values.
+                    -->
+                    <x:String x:Key="ScrollBarOpacityChangeDuration">00:00:00.083</x:String>
+                    <x:String x:Key="ScrollBarColorChangeDuration">00:00:00.083</x:String>
+                    <x:Double x:Key="ScrollBarThumbOffset">2</x:Double>
+                    <x:Double x:Key="ScrollBarVerticalThumbMinHeight">30</x:Double>
+                    <x:Double x:Key="ScrollBarVerticalThumbMinWidth">8</x:Double>
+                    <x:Double x:Key="ScrollBarHorizontalThumbMinWidth">30</x:Double>
+                    <x:Double x:Key="ScrollBarHorizontalThumbMinHeight">8</x:Double>
+                    <x:Double x:Key="ScrollBarThumbStrokeThickness">6</x:Double>
+                    <x:Double x:Key="ScrollBarButtonArrowScalePressed">0.875</x:Double>
+                    <CornerRadius x:Key="ScrollBarCornerRadius">0</CornerRadius>
+                    <Thickness x:Key="ScrollBarHorizontalDecreaseMargin">4,0,0,0</Thickness>
+                    <Thickness x:Key="ScrollBarHorizontalIncreaseMargin">0,0,4,0</Thickness>
+                    <Thickness x:Key="ScrollBarVerticalDecreaseMargin">0,4,0,0</Thickness>
+                    <Thickness x:Key="ScrollBarVerticalIncreaseMargin">0,0,0,4</Thickness>
+                    <StaticResource x:Key="ScrollBarThumbBorderBrush"
+                                    ResourceKey="ControlFillColorTransparentBrush" />
+                    <Thickness x:Key="FlyoutContentPadding">16,15,16,17</Thickness>
+
+                    <!--
                         Disable the EntranceThemeTransition and AddDeleteThemeTransition for our muxc:TabView.
                         The former slowly slides in tabs while the window opens, and the latter delays a newly
                         created tab's appearance when system animations are enabled.
