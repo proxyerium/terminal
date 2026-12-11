@@ -271,17 +271,16 @@
                             VerticalAlignment="Center"
                             Orientation="Horizontal">
                     <!-- Fluent 1 fork: no accent color; background matches the
-                         page, Reveal border on hover. -->
+                         page. (RevealBorderBrush here broke opening Settings;
+                         do not re-add it without testing.) -->
                     <Button x:Name="SaveButton"
                             x:Uid="Settings_SaveSettingsButton"
                             Background="Transparent"
-                            BorderBrush="{ThemeResource RevealBorderBrush}"
                             Click="SaveButton_Click" />
                     <Button x:Name="ResetButton"
                             x:Uid="Settings_ResetSettingsButton"
                             Margin="8,0,0,0"
                             Background="Transparent"
-                            BorderBrush="{ThemeResource RevealBorderBrush}"
                             Click="ResetButton_Click" />
                 </StackPanel>
             </Grid>

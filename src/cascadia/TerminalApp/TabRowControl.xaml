@@ -59,6 +59,8 @@
                                  Padding="0"
                                  HorizontalAlignment="Left"
                                  VerticalAlignment="Stretch"
+                                 HorizontalContentAlignment="Center"
+                                 VerticalContentAlignment="Center"
                                  AllowDrop="True"
                                  AutomationProperties.AccessibilityView="Control"
                                  BorderThickness="0"
