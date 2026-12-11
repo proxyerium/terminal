@@ -74,14 +74,12 @@
         <muxc:NavigationView.Resources>
             <ResourceDictionary>
                 <Thickness x:Key="NavigationViewHeaderMargin">0,4,0,0</Thickness>
-                <!-- Fluent 1 fork: Reveal border on buttons. The navigation
-                     selection indicator is already rectangular via the global
-                     ControlCornerRadius=0 (its radius binds to that resource).
-                     NOTE: do not add implicit NavigationViewItem/Button styles
-                     here; an implicit style without BasedOn replaces the
-                     default style and its template, crashing the page. -->
-                <StaticResource x:Key="ButtonBorderBrush"
-                                ResourceKey="RevealBorderBrush" />
+                <!-- Fluent 1 fork: the navigation selection indicator is
+                     already rectangular via the global ControlCornerRadius=0
+                     (its radius binds to that resource). NOTE: do not add
+                     implicit NavigationViewItem/Button styles here; an
+                     implicit style without BasedOn replaces the default
+                     style and its template, crashing the page. -->
             </ResourceDictionary>
         </muxc:NavigationView.Resources>
         <muxc:NavigationView.Header>
