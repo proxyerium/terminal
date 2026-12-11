@@ -74,6 +74,17 @@
         <muxc:NavigationView.Resources>
             <ResourceDictionary>
                 <Thickness x:Key="NavigationViewHeaderMargin">0,4,0,0</Thickness>
+                <!-- Fluent 1 fork: rectangular selection indicator (its radius
+                     binds to the item CornerRadius) and a Reveal border. -->
+                <Style TargetType="muxc:NavigationViewItem">
+                    <Setter Property="CornerRadius" Value="0" />
+                    <Setter Property="BorderBrush" Value="{ThemeResource RevealBorderBrush}" />
+                    <Setter Property="BorderThickness" Value="1" />
+                </Style>
+                <Style TargetType="Button"
+                       BasedOn="{StaticResource DefaultButtonStyle}">
+                    <Setter Property="BorderBrush" Value="{ThemeResource RevealBorderBrush}" />
+                </Style>
             </ResourceDictionary>
         </muxc:NavigationView.Resources>
         <muxc:NavigationView.Header>

@@ -27,7 +27,7 @@
     "confirmCloseAllTabs": true,
     "theme": "legacyDark",
     "snapToGridOnResize": true,
-    "disableAnimations": false,
+    "disableAnimations": true,
     "startupActions": "",
     "focusFollowMouse": false,
     "minimizeToNotificationArea": false,

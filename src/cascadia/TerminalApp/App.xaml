@@ -49,6 +49,17 @@
 
                     <Thickness x:Key="TabViewItemBorderThickness">1,1,1,0</Thickness>
 
+                    <!-- Fluent 1 fork: square corners everywhere (Win10 UWP
+                         controls were rectangular; Version1 still rounds 2/4). -->
+                    <CornerRadius x:Key="ControlCornerRadius">0</CornerRadius>
+                    <CornerRadius x:Key="OverlayCornerRadius">0</CornerRadius>
+
+                    <!-- Fluent 1 fork: tabs fill the full 40px title bar height
+                         instead of floating with a gap on top. TabViewItemMinHeight
+                         only exists in Version2 resources, so define it here. -->
+                    <x:Double x:Key="TabViewItemMinHeight">40</x:Double>
+                    <Thickness x:Key="TabViewItemHeaderPadding">12,0,10,0</Thickness>
+
                     <!--
                         Fluent 1 fork: these keys only exist in WinUI's Version2
                         ScrollBar/Flyout resources, but TermControl.xaml and
