@@ -208,6 +208,17 @@
                     <ResourceDictionary.ThemeDictionaries>
                         <ResourceDictionary x:Key="Dark">
                             <FontFamily x:Key="SymbolThemeFontFamily">Segoe MDL2 Assets, Segoe Fluent Icons</FontFamily>
+                            <!-- Fluent 1 fork: hover brightens (Version1 default
+                                 darkens with black at 10% opacity), and the
+                                 ComboBox border is a shade grayer. -->
+                            <SolidColorBrush x:Key="ButtonBackgroundPointerOver"
+                                             Color="#FFFFFFFF"
+                                             Opacity="0.1" />
+                            <SolidColorBrush x:Key="ButtonBackgroundPressed"
+                                             Color="#FFFFFFFF"
+                                             Opacity="0.2" />
+                            <SolidColorBrush x:Key="ComboBoxBorderBrush"
+                                             Color="#FF767676" />
                             <!--  Define resources for Dark mode here  -->
 
                             <!--

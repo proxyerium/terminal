@@ -147,9 +147,9 @@
 
     <Style x:Key="NonExpanderGrid"
            TargetType="Grid">
-        <Setter Property="Background" Value="{ThemeResource ExpanderHeaderBackground}" />
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="MinWidth" Value="{ThemeResource FlyoutThemeMinWidth}" />
-        <Setter Property="MinHeight" Value="64" />
+        <Setter Property="MinHeight" Value="58" />
         <Setter Property="BorderThickness" Value="{ThemeResource ExpanderHeaderBorderThickness}" />
         <Setter Property="BorderBrush" Value="{ThemeResource ExpanderHeaderBorderBrush}" />
         <Setter Property="Padding" Value="16,0,8,0" />
@@ -333,7 +333,7 @@
                                    Content="{TemplateBinding Content}"
                                    IsExpanded="{TemplateBinding StartExpanded}">
                         <muxc:Expander.Header>
-                            <Grid MinHeight="64">
+                            <Grid MinHeight="58">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
@@ -384,7 +384,7 @@
                                    Content="{TemplateBinding Content}"
                                    IsExpanded="{TemplateBinding StartExpanded}">
                         <muxc:Expander.Header>
-                            <Grid MinHeight="64">
+                            <Grid MinHeight="58">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />
@@ -435,7 +435,7 @@
                                    Content="{TemplateBinding Content}"
                                    IsExpanded="{TemplateBinding StartExpanded}">
                         <muxc:Expander.Header>
-                            <Grid MinHeight="64">
+                            <Grid MinHeight="58">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
