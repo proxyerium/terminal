@@ -34,6 +34,16 @@
                  IsAddTabButtonVisible="false"
                  TabWidthMode="Equal">
 
+        <!-- Fluent 1 fork: tabs fill the full 40px title bar height.
+             Version1's TabViewItem style has no MinHeight setter and never
+             reads the Version2 TabViewItemMinHeight resource, so set the
+             height on the item itself. -->
+        <mux:TabView.Resources>
+            <Style TargetType="mux:TabViewItem">
+                <Setter Property="MinHeight" Value="40" />
+            </Style>
+        </mux:TabView.Resources>
+
         <mux:TabView.TabStripHeader>
             <!--  EA18 is the "Shield" glyph  -->
             <FontIcon x:Uid="ElevationShield"

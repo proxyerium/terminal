@@ -54,10 +54,11 @@
                     <CornerRadius x:Key="ControlCornerRadius">0</CornerRadius>
                     <CornerRadius x:Key="OverlayCornerRadius">0</CornerRadius>
 
-                    <!-- Fluent 1 fork: tabs fill the full 40px title bar height
-                         instead of floating with a gap on top. TabViewItemMinHeight
-                         only exists in Version2 resources, so define it here. -->
-                    <x:Double x:Key="TabViewItemMinHeight">40</x:Double>
+                    <!-- Fluent 1 fork: no vertical tab header padding, so the
+                         header centers in the full-height (40px) tab; the height
+                         itself is set in TabRowControl.xaml, since Version1's
+                         TabViewItem style ignores the Version2
+                         TabViewItemMinHeight resource. -->
                     <Thickness x:Key="TabViewItemHeaderPadding">12,0,10,0</Thickness>
 
                     <!--
