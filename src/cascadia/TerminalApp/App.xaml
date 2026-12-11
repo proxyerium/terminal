@@ -219,6 +219,16 @@
                                              Opacity="0.2" />
                             <SolidColorBrush x:Key="ComboBoxBorderBrush"
                                              Color="#FF767676" />
+                            <!-- Hover shows an outer border, borders a touch
+                                 thicker, expander headers blend into the page. -->
+                            <SolidColorBrush x:Key="ButtonBorderBrushPointerOver"
+                                             Color="#FF9A9A9A" />
+                            <SolidColorBrush x:Key="ButtonBorderBrushPressed"
+                                             Color="#FF767676" />
+                            <Thickness x:Key="ButtonBorderThemeThickness">1.5</Thickness>
+                            <SolidColorBrush x:Key="ExpanderHeaderBackground"
+                                             Color="Transparent" />
+                            <Thickness x:Key="ExpanderHeaderBorderThickness">1.5</Thickness>
                             <!--  Define resources for Dark mode here  -->
 
                             <!--

@@ -31,12 +31,16 @@
                         -->
 
                         <ResourceDictionary x:Key="Dark">
-                            <Color x:Key="SettingsPageBackground">#282828</Color>
+                            <Color x:Key="SettingsPageBackground">#000000</Color>
+                            <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground"
+                                             Color="#2B2B2B" />
                             <Color x:Key="SettingsPageMicaBackground">#00000000</Color>
                         </ResourceDictionary>
 
                         <ResourceDictionary x:Key="Light">
-                            <Color x:Key="SettingsPageBackground">#F9F9F9</Color>
+                            <Color x:Key="SettingsPageBackground">#FFFFFF</Color>
+                            <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground"
+                                             Color="#F3F3F3" />
                             <Color x:Key="SettingsPageMicaBackground">#00000000</Color>
                         </ResourceDictionary>
 
@@ -52,8 +56,6 @@
 
             </ResourceDictionary.MergedDictionaries>
 
-            <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground"
-                             Color="Transparent" />
             <SolidColorBrush x:Key="NavigationViewContentBackground"
                              Color="Transparent" />
 
@@ -96,7 +98,7 @@
                     </muxc:BreadcrumbBar.ItemTemplate>
                     <muxc:BreadcrumbBar.Resources>
                         <ResourceDictionary>
-                            <x:Double x:Key="BreadcrumbBarItemThemeFontSize">20</x:Double>
+                            <x:Double x:Key="BreadcrumbBarItemThemeFontSize">28</x:Double>
                             <Thickness x:Key="BreadcrumbBarChevronPadding">8,4,8,0</Thickness>
                             <FontWeight x:Key="BreadcrumbBarItemFontWeight">SemiBold</FontWeight>
                             <x:Double x:Key="BreadcrumbBarChevronFontSize">16</x:Double>
@@ -270,17 +272,15 @@
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
                             Orientation="Horizontal">
-                    <!-- Fluent 1 fork: no accent color; background matches the
-                         page. (RevealBorderBrush here broke opening Settings;
-                         do not re-add it without testing.) -->
+                    <!-- Fluent 1 fork: no accent color; both buttons use the
+                         default button background. (RevealBorderBrush here
+                         broke opening Settings; do not re-add it.) -->
                     <Button x:Name="SaveButton"
                             x:Uid="Settings_SaveSettingsButton"
-                            Background="Transparent"
                             Click="SaveButton_Click" />
                     <Button x:Name="ResetButton"
                             x:Uid="Settings_ResetSettingsButton"
                             Margin="8,0,0,0"
-                            Background="Transparent"
                             Click="ResetButton_Click" />
                 </StackPanel>
             </Grid>
