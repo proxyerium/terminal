@@ -59,7 +59,10 @@
                          itself is set in TabRowControl.xaml, since Version1's
                          TabViewItem style ignores the Version2
                          TabViewItemMinHeight resource. -->
-                    <Thickness x:Key="TabViewItemHeaderPadding">12,0,10,0</Thickness>
+                    <!-- 12px vertical padding around the 16px icon = 40px tab,
+                         filling the title bar. (An implicit TabViewItem style
+                         would replace the default template; do not use one.) -->
+                    <Thickness x:Key="TabViewItemHeaderPadding">12,12,10,12</Thickness>
 
                     <!--
                         Fluent 1 fork: these keys only exist in WinUI's Version2
