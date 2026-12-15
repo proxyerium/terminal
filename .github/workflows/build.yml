@@ -113,8 +113,20 @@ jobs:
           $version = $env:WT_PACKAGE_VERSION
           if (-not $version) { throw 'WT_PACKAGE_VERSION not set (stamp step missing?)' }
           if (-not $env:FINAL_PACKAGE_PATH) { throw 'FINAL_PACKAGE_PATH not set' }
-          $sdkBin = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin' -Directory |
-            Sort-Object Name -Descending | Select-Object -First 1
+          $kitsRoot = Get-ItemPropertyValue `
+            -Path 'HKLM:\Software\Microsoft\Windows Kits\Installed Roots' `
+            -Name 'KitsRoot10'
+          $sdkBin = Get-ChildItem (Join-Path $kitsRoot 'bin') -Directory -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -match '^10\.\d+\.\d+\.\d+$' } |
+            Sort-Object @{ Expression = { [version]$_.Name }; Descending = $true } |
+            Where-Object {
+              (Test-Path (Join-Path $_.FullName 'x64\signtool.exe') -PathType Leaf) -and
+              (Test-Path (Join-Path $_.FullName 'x64\makeappx.exe') -PathType Leaf)
+            } |
+            Select-Object -First 1
+          if (-not $sdkBin) {
+            throw 'Windows 10 SDK signing and packaging tools not found under KitsRoot10'
+          }
           $signtool = Join-Path $sdkBin.FullName 'x64\signtool.exe'
           $makeappx = Join-Path $sdkBin.FullName 'x64\makeappx.exe'
           foreach ($tool in @($signtool, $makeappx)) {
