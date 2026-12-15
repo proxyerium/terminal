@@ -13,9 +13,9 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
-  XES_APPXMANIFESTVERSION: 0.0.1.0
+  XES_APPXMANIFESTVERSION: 1.25.3131.0
   XES_PACKAGEVERSIONNUMBER: 0.0.0.1-ci
-  WT_BRANDING: Dev # Release, Preview, Canary, Dev
+  WT_BRANDING: Release # Release, Preview, Canary, Dev
   BUILD_CONFIGURATION: Release
 
 jobs:
@@ -86,6 +86,66 @@ jobs:
         with:
           unpackaged-build-arguments: ${{env.UnpackagedBuildArguments}}
           arch: ${{matrix.arch}}
+
+      - shell: pwsh
+        name: Sign MSIX, build MSIXBUNDLE and stage installer
+        if: ${{ success() && matrix.arch != 'Any CPU' }}
+        run: |-
+          $ErrorActionPreference = 'Stop'
+          $sdkBin = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin' -Directory |
+            Sort-Object Name -Descending | Select-Object -First 1
+          $signtool = Join-Path $sdkBin.FullName 'x64\signtool.exe'
+          $makeappx = Join-Path $sdkBin.FullName 'x64\makeappx.exe'
+
+          # Self-signed code-signing certificate; subject must match the
+          # manifest Publisher (CN=proxyerium). A fresh cert is generated
+          # per CI run; the install script imports it each time.
+          $cert = New-SelfSignedCertificate -Type Custom -Subject 'CN=proxyerium' `
+            -KeyUsage DigitalSignature -FriendlyName 'Windows Terminal Fluent 1 (proxyerium)' `
+            -CertStoreLocation 'Cert:\CurrentUser\My' `
+            -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
+          $pw = ConvertTo-SecureString 'fluent1' -AsPlainText -Force
+          $pfx = Join-Path $PWD 'fluent1-signing.pfx'
+          Export-PfxCertificate -Cert $cert -FilePath $pfx -Password $pw | Out-Null
+
+          $stage = New-Item -Type Directory '_installer' -Force
+          $bundleInput = New-Item -Type Directory '_bundle-input' -Force
+
+          $msixName = 'WindowsTerminalFluent1_1.25.3131.0_x64.msix'
+          $msix = Copy-Item $env:FINAL_PACKAGE_PATH (Join-Path $bundleInput $msixName) -PassThru
+          & $signtool sign /fd SHA256 /f $pfx /p fluent1 $msix.FullName
+          if ($LASTEXITCODE) { throw 'signtool failed on msix' }
+
+          $bundle = Join-Path $stage 'WindowsTerminalFluent1_1.25.3131.0_x64.msixbundle'
+          & $makeappx bundle /d $bundleInput /p $bundle /bv 1.25.3131.0 /o
+          if ($LASTEXITCODE) { throw 'makeappx bundle failed' }
+          & $signtool sign /fd SHA256 /f $pfx /p fluent1 $bundle
+          if ($LASTEXITCODE) { throw 'signtool failed on bundle' }
+
+          Export-Certificate -Cert $cert -FilePath (Join-Path $stage 'WindowsTerminalFluent1.cer') | Out-Null
+          $deps = Get-ChildItem 'src\cascadia\CascadiaPackage\AppPackages' -Recurse -Directory -Filter Dependencies |
+            Select-Object -First 1
+          if ($deps) { Copy-Item $deps.FullName (Join-Path $stage 'Dependencies') -Recurse }
+
+          @'
+          # Windows Terminal Fluent 1 installer. Run in an elevated PowerShell.
+          $ErrorActionPreference = 'Stop'
+          $here = Split-Path -Parent $MyInvocation.MyCommand.Path
+          Import-Certificate -FilePath (Join-Path $here 'WindowsTerminalFluent1.cer') -CertStoreLocation 'Cert:\LocalMachine\TrustedPeople' | Out-Null
+          $bundle = Get-ChildItem $here -Filter '*.msixbundle' | Select-Object -First 1
+          $deps = Get-ChildItem (Join-Path $here 'Dependencies') -Recurse -Include '*.appx','*.msix' -ErrorAction SilentlyContinue |
+            ForEach-Object FullName
+          if ($deps) { Add-AppxPackage -Path $bundle.FullName -DependencyPath $deps }
+          else { Add-AppxPackage -Path $bundle.FullName }
+          Write-Host 'Installed. Set as default terminal via Settings > Privacy & security > For developers, or registry HKCU\Console\%%Startup.'
+          '@ | Set-Content (Join-Path $stage 'Install-Fluent1.ps1') -Encoding UTF8
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        name: Upload installer
+        if: ${{ success() && matrix.arch != 'Any CPU' }}
+        with:
+          name: WindowsTerminalFluent1-installer
+          path: _installer
 
       # This saves ~2GiB per architecture. We won't need these later.
       # Removes:
