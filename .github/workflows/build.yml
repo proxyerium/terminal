@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
-  XES_APPXMANIFESTVERSION: 1.25.3131.0
+  XES_APPXMANIFESTVERSION: 0.0.1.0
   XES_PACKAGEVERSIONNUMBER: 0.0.0.1-ci
   WT_BRANDING: Release # Release, Preview, Canary, Dev
   BUILD_CONFIGURATION: Release
@@ -57,6 +57,24 @@ jobs:
           vs-instance: ${{ env.VS_INSTANCE }}
           vs-devshell: ${{ env.VS_DEVSHELL }}
 
+      - shell: pwsh
+        name: Stamp package version (unique per CI run)
+        run: |-
+          $ErrorActionPreference = 'Stop'
+          # MSIX identity (Name+Publisher+Version) must be unique per set of
+          # bits: reinstalling the same version with different bits (every
+          # rebuild/resign differs) is blocked with 0x80073CFB. Stamp the
+          # revision from the CI run number so each build updates cleanly.
+          $version = "1.25.3131.$env:GITHUB_RUN_NUMBER"
+          $manifestPath = 'src\cascadia\CascadiaPackage\Package.appxmanifest'
+          $text = [IO.File]::ReadAllText($manifestPath)
+          $stamped = $text -replace '(<Identity[^>]*Version=")[^"]+(")', "`${1}$version`${2}"
+          if ($stamped -eq $text) { throw 'Identity Version not found in Package.appxmanifest' }
+          [IO.File]::WriteAllText($manifestPath, $stamped)
+          "WT_PACKAGE_VERSION=$version" >> $env:GITHUB_ENV
+          "XES_APPXMANIFESTVERSION=$version" >> $env:GITHUB_ENV
+          Write-Host "Package version stamped: $version"
+
       - run: |-
           Import-Module $env:VS_DEVSHELL
           Enter-VsDevShell $env:VS_INSTANCE -SkipAutomaticLocation -DevCmdArguments "-arch=${{ env.DEVSHELL_ARCH }} -host_arch=x64"
@@ -92,10 +110,16 @@ jobs:
         if: ${{ success() && matrix.arch != 'Any CPU' }}
         run: |-
           $ErrorActionPreference = 'Stop'
+          $version = $env:WT_PACKAGE_VERSION
+          if (-not $version) { throw 'WT_PACKAGE_VERSION not set (stamp step missing?)' }
+          if (-not $env:FINAL_PACKAGE_PATH) { throw 'FINAL_PACKAGE_PATH not set' }
           $sdkBin = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin' -Directory |
             Sort-Object Name -Descending | Select-Object -First 1
           $signtool = Join-Path $sdkBin.FullName 'x64\signtool.exe'
           $makeappx = Join-Path $sdkBin.FullName 'x64\makeappx.exe'
+          foreach ($tool in @($signtool, $makeappx)) {
+            if (-not (Test-Path $tool)) { throw "Windows SDK tool not found: $tool" }
+          }
 
           # Self-signed code-signing certificate; subject must match the
           # manifest Publisher (CN=proxyerium). A fresh cert is generated
@@ -111,33 +135,89 @@ jobs:
           $stage = New-Item -Type Directory '_installer' -Force
           $bundleInput = New-Item -Type Directory '_bundle-input' -Force
 
-          $msixName = 'WindowsTerminalFluent1_1.25.3131.0_x64.msix'
+          $msixName = "WindowsTerminalFluent1_${version}_x64.msix"
           $msix = Copy-Item $env:FINAL_PACKAGE_PATH (Join-Path $bundleInput $msixName) -PassThru
           & $signtool sign /fd SHA256 /f $pfx /p fluent1 $msix.FullName
           if ($LASTEXITCODE) { throw 'signtool failed on msix' }
 
-          $bundle = Join-Path $stage 'WindowsTerminalFluent1_1.25.3131.0_x64.msixbundle'
-          & $makeappx bundle /d $bundleInput /p $bundle /bv 1.25.3131.0 /o
+          $bundle = Join-Path $stage "WindowsTerminalFluent1_${version}_x64.msixbundle"
+          & $makeappx bundle /d $bundleInput /p $bundle /bv $version /o
           if ($LASTEXITCODE) { throw 'makeappx bundle failed' }
           & $signtool sign /fd SHA256 /f $pfx /p fluent1 $bundle
           if ($LASTEXITCODE) { throw 'signtool failed on bundle' }
 
           Export-Certificate -Cert $cert -FilePath (Join-Path $stage 'WindowsTerminalFluent1.cer') | Out-Null
-          $deps = Get-ChildItem 'src\cascadia\CascadiaPackage\AppPackages' -Recurse -Directory -Filter Dependencies |
+
+          # Stage only the x64 framework dependencies (WinUI XAML, VCLibs).
+          $depsDir = Get-ChildItem 'src\cascadia\CascadiaPackage\AppPackages' -Recurse -Directory |
+            Where-Object { $_.FullName -match 'Dependencies\\x64$' } |
             Select-Object -First 1
-          if ($deps) { Copy-Item $deps.FullName (Join-Path $stage 'Dependencies') -Recurse }
+          if (-not $depsDir) { throw 'x64 Dependencies folder not found under AppPackages' }
+          $depFiles = Get-ChildItem $depsDir.FullName -File |
+            Where-Object { $_.Extension -in '.appx', '.msix' }
+          if (-not ($depFiles.Name -like 'Microsoft.UI.Xaml*')) {
+            throw 'Microsoft.UI.Xaml dependency package missing from Dependencies\x64'
+          }
+          $stageDeps = New-Item -Type Directory (Join-Path $stage 'Dependencies') -Force
+          $depFiles | Copy-Item -Destination $stageDeps.FullName
 
           @'
-          # Windows Terminal Fluent 1 installer. Run in an elevated PowerShell.
+          # Windows Terminal Fluent 1 installer. Run in an elevated PowerShell:
+          #   powershell -ExecutionPolicy Bypass -File .\Install-Fluent1.ps1
+          # Optional: -PortableSettingsPath <portable folder>\settings\settings.json
+          #   Portable mode keeps settings in a "settings" folder next to
+          #   WindowsTerminal.exe. Without the parameter the script falls back
+          #   to %LOCALAPPDATA%\Microsoft\Windows Terminal\settings.json (the
+          #   unpackaged, non-portable location) when that file exists.
+          param([string]$PortableSettingsPath)
           $ErrorActionPreference = 'Stop'
           $here = Split-Path -Parent $MyInvocation.MyCommand.Path
+          $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
+          if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+            throw 'Run this script in an elevated (Administrator) PowerShell.'
+          }
           Import-Certificate -FilePath (Join-Path $here 'WindowsTerminalFluent1.cer') -CertStoreLocation 'Cert:\LocalMachine\TrustedPeople' | Out-Null
           $bundle = Get-ChildItem $here -Filter '*.msixbundle' | Select-Object -First 1
-          $deps = Get-ChildItem (Join-Path $here 'Dependencies') -Recurse -Include '*.appx','*.msix' -ErrorAction SilentlyContinue |
+          if (-not $bundle) { throw 'No .msixbundle found next to this script' }
+          $deps = Get-ChildItem (Join-Path $here 'Dependencies') -File -ErrorAction SilentlyContinue |
             ForEach-Object FullName
-          if ($deps) { Add-AppxPackage -Path $bundle.FullName -DependencyPath $deps }
-          else { Add-AppxPackage -Path $bundle.FullName }
-          Write-Host 'Installed. Set as default terminal via Settings > Privacy & security > For developers, or registry HKCU\Console\%%Startup.'
+          Write-Host 'Installing (a running packaged Windows Terminal will be closed)...'
+          if ($deps) { Add-AppxPackage -Path $bundle.FullName -DependencyPath $deps -ForceApplicationShutdown }
+          else { Add-AppxPackage -Path $bundle.FullName -ForceApplicationShutdown }
+          $pkg = Get-AppxPackage -Name 'proxyerium.WindowsTerminalFluent1'
+          if (-not $pkg) { throw 'Package not found after install' }
+          Write-Host "Installed: $($pkg.PackageFullName)"
+          $localState = Join-Path $env:LOCALAPPDATA "Packages\$($pkg.PackageFamilyName)\LocalState"
+          Write-Host "Settings folder: $localState"
+          $settingsSource = $null
+          if ($PortableSettingsPath) {
+            if (Test-Path $PortableSettingsPath) { $settingsSource = $PortableSettingsPath }
+            else { Write-Warning "Settings file not found: $PortableSettingsPath (continuing without migration)" }
+          } else {
+            $unpackaged = Join-Path $env:LOCALAPPDATA 'Microsoft\Windows Terminal\settings.json'
+            if (Test-Path $unpackaged) { $settingsSource = $unpackaged }
+          }
+          if ($settingsSource) {
+            New-Item -Type Directory $localState -Force | Out-Null
+            Copy-Item $settingsSource (Join-Path $localState 'settings.json') -Force
+            $state = Join-Path (Split-Path -Parent $settingsSource) 'state.json'
+            if (Test-Path $state) { Copy-Item $state (Join-Path $localState 'state.json') -Force }
+            Write-Host "Settings migrated from $settingsSource"
+          } else {
+            Write-Host 'No existing settings migrated; the packaged app will start with defaults.'
+          }
+          # Default terminal delegation. Takes effect on Windows 11 and on
+          # Windows 10 22H2 with KB5026435 or later; on Windows 10 21H2
+          # (19044) the values are written but conhost may ignore them.
+          $startupKey = 'HKCU:\Console\%%Startup'
+          if (-not (Test-Path $startupKey)) { New-Item -Path $startupKey -Force | Out-Null }
+          Set-ItemProperty -Path $startupKey -Name 'DelegationConsole' -Value '{2EACA947-7F5F-4CFA-BA87-8F7FBEEFBE69}'
+          Set-ItemProperty -Path $startupKey -Name 'DelegationTerminal' -Value '{E12CFF52-A866-4C77-9A90-F570A7AA2C6B}'
+          Write-Host 'Default terminal set to this package. Test: run cmd.exe and see if it opens in Windows Terminal.'
+          Write-Host 'Rollback: set both Delegation values to {B23D10C0-E52E-411E-9D5B-C09FDF709C7D} (Windows Console Host).'
+          if (Get-AppxPackage -Name 'Microsoft.WindowsTerminal') {
+            Write-Host 'Note: the official Windows Terminal is also installed. If wt still opens it, switch the wt.exe alias under Settings > Apps > App execution aliases.'
+          }
           '@ | Set-Content (Join-Path $stage 'Install-Fluent1.ps1') -Encoding UTF8
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
